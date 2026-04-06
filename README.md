@@ -93,7 +93,7 @@ The generated example map for 2025 is saved as `saa_maps/saa_2025.png` and illus
 
 ## License
 
-[Add your license here, e.g., MIT]
+This project is released under the MIT License. See the `LICENSE` file for details.
 
 ## Contributing
 

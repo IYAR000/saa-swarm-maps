@@ -1,0 +1,13 @@
+# Ignore everything by default
+/*
+
+# Keep git metadata
+!.gitignore
+
+# Keep project files
+!README.md
+!saa_swarm_vires.py
+!requirements.txt
+!LICENSE
+!saa_maps/
+!saa_maps/*.png

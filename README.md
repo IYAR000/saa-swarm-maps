@@ -24,7 +24,7 @@ The script addresses the lack of publicly available SAA maps after 2020. It uses
 ## Requirements
 
 - Python 3.8+
-- Environment variable `VIRES_TOKEN`: Obtain a token from [ESA's VirES service](https://vires.services/) for data access.
+- Environment variable `VIRES_TOKEN`: Obtain a token from ESA's VirES service for data access.
 - Required Python packages:
   - numpy
   - xarray
@@ -34,23 +34,49 @@ The script addresses the lack of publicly available SAA maps after 2020. It uses
 
 Install dependencies with:
 ```
-pip install numpy xarray matplotlib cartopy viresclient
+pip install -r requirements.txt
 ```
+
+## Getting access to SWARM data
+
+This project uses the `viresclient` library and ESA VirES/Swarm APIs.
+
+1. Read the viresclient documentation: https://viresclient.readthedocs.io/en/latest/
+2. Visit https://vires.services/ and sign in or create an account.
+3. In your VirES account, create an access token or API key.
+4. Set the token as an environment variable before running the script:
+   ```bash
+   export VIRES_TOKEN="your_token_here"
+   ```
+   On Windows PowerShell:
+   ```powershell
+   $env:VIRES_TOKEN = "your_token_here"
+   ```
+   On Windows CMD:
+   ```cmd
+   set VIRES_TOKEN=your_token_here
+   ```
+5. The script uses `set_token()` from `viresclient` to store the token in `~/.viresclient.ini`.
 
 ## Usage
 
-1. Set the `VIRES_TOKEN` environment variable:
+1. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
    ```
-   export VIRES_TOKEN="your_token_here"
-   ```
-   (On Windows: `set VIRES_TOKEN=your_token_here`)
 
 2. Run the script:
-   ```
+   ```bash
    python saa_swarm_vires.py
    ```
 
 3. The script will download data for each year (this may take time) and save maps to `~/saa_maps/` (e.g., `saa_2020.png`, `saa_2021.png`, etc.).
+
+## Example output
+
+The generated example map for 2025 is saved as `saa_maps/saa_2025.png` and illustrates the South Atlantic Anomaly region at SWARM altitude.
+
+![Sample SAA map for 2025](saa_maps/saa_2025.png)
 
 ## Output
 
